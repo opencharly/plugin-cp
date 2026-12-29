@@ -1,8 +1,9 @@
 repo: opencharly/plugin-cp
 
 # The plugin-cp repository: the one plugin candy serving the `cp` word (D-PLUG-1).
-# `module:` names the Go module that serves it and `provide:` is its manifest (D-PLUG-1). The command
-# asks core only for a driver method, `copy`, which needs no listing (D-ROLE-7).
+# `module:` names the Go module that serves it and `provide:` is its manifest (D-PLUG-12). The command
+# asks core only for a driver method, `copy`, which a plugin may ask for without a `need:` or `use:` entry
+# (D-ROLE-7).
 plugin-cp:
     description: |-
         The plugin serving `subcommand:cp`, the `charly cp <deployment> <from> <to>` command: it copies a
