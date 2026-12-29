@@ -68,8 +68,8 @@ func copyInto(ctx context.Context, exec *sdk.Executor, key string, identity spec
 		directory, name = path.Split(directory)
 		directory = path.Clean(directory)
 	}
-	if name == "/" || name == "." || name == ".." {
-		return callerror.Errorf("invalid", "%s has no name that its copy could have", source)
+	if name == "/" || name == "" { // the root of this machine, or a target such as :/. that is the root of the deployment
+		return callerror.Errorf("invalid", "the copy of %s to %q has no name that it could have", source, ":"+target)
 	}
 	source, err := filepath.EvalSymlinks(source) // what a link leads to is copied, under the name of the link
 	if err != nil {
