@@ -9,7 +9,7 @@ import (
 )
 
 // TestDirectInvocationIsRefused runs the binary's main without `serve`: it says that the command runs
-// through charly and ends with status 2 (D-PROTO-2).
+// through charly and ends with status 2.
 func TestDirectInvocationIsRefused(t *testing.T) {
 	if os.Getenv("PLUGIN_CP_RUN_MAIN") == "1" {
 		os.Args = os.Args[:1]
