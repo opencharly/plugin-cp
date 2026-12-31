@@ -23,7 +23,7 @@ import (
 )
 
 // fakeCore answers `project` for the deployment app, of kind pod, and `copy` with the files below root, which it reads
-// and writes with the machine's own tar, as a driver does (D-VENUE-6).
+// and writes with the machine's own tar, as a driver does (D-CP-2).
 type fakeCore struct {
 	pb.UnimplementedCharlyServer
 	copies sync.WaitGroup // those under way: one goes on for a moment when the command has already ended
@@ -370,7 +370,7 @@ func aSpecialFileIsNotCopied(t *testing.T, core *fakeCore, plugin pb.CharlyClien
 	}
 }
 
-// aCopyThatBreaksLeavesNothing: what arrived of it is no copy (D-VENUE-6).
+// aCopyThatBreaksLeavesNothing: what arrived of it is no copy (D-CP-2).
 func aCopyThatBreaksLeavesNothing(t *testing.T, core *fakeCore, plugin pb.CharlyClient) {
 	sides(t, core)
 	core.cut = true

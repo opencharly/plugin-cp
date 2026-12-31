@@ -15,7 +15,7 @@ import (
 	"github.com/opencharly/spec/spec"
 )
 
-// runCp copies between here and the deployment with core's `copy` (D-ROLE-7, D-VENUE-6), which carries one tar
+// runCp copies between here and the deployment with core's `copy` (D-CP-2), which carries one tar
 // archive: the driver of the deployment reads or writes the files there, and this command those here.
 func runCp(ctx context.Context, c sdk.Command, a params.CpArg) error {
 	from, fromThere := strings.CutPrefix(string(a.From), ":")

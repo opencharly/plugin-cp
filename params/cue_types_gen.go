@@ -6,19 +6,19 @@ import (
 	"github.com/opencharly/spec/spec"
 )
 
-// The arguments of `charly cp`.
+// The arguments of `charly cp` (D-CP-1).
 type CpArg struct {
-	// The deployment that files are copied to or from.
+	// The deployment that files are copied to or from (D-CP-1).
 	Deployment spec.Ref `yaml:"deployment,omitempty" json:"deployment"`
 
-	// What is copied: a file or a directory. A path that starts with a colon is in the deployment.
+	// What is copied: a file or a directory. A path that starts with a colon is in the deployment (D-CP-1).
 	From spec.Text `yaml:"from,omitempty" json:"from"`
 
-	// Where it goes. Exactly one of the two paths starts with a colon. In the deployment, a path that ends with a slash is the directory to copy into, and any other path is the new name.
+	// Where it goes (D-CP-1). Exactly one of the two paths starts with a colon. In the deployment, a path that ends with a slash is the directory to copy into, and any other path is the new name.
 	To spec.Text `yaml:"to,omitempty" json:"to"`
 }
 
-// The command `cp`: copy a file or a directory between here and a deployment.
+// The command `cp`: copy a file or a directory between here and a deployment, as a person does by hand (D-CP-1, D-CP-2).
 type CpSubcommand struct {
 	Deadline string `yaml:"deadline,omitempty" json:"deadline"`
 
