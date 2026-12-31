@@ -8,7 +8,7 @@ plugin-cp:
         The plugin serving `subcommand:cp`, the `charly cp <deployment> <from> <to>` command: it copies a
         file or a directory between this machine and a deployment. It asks core for the node's kind and
         then for `copy`, which the driver of the deployment serves. The command's grammar is its own typed
-        definition, `#CpSubcommand` in schema/cp.cue (D-CLI-8).
+        definition, `#CpSubcommand` in schema/cp.cue (D-CP-1).
     module: github.com/opencharly/plugin-cp
     provide:
         subcommand: {cp: {}}
