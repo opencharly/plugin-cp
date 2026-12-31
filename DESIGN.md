@@ -8,11 +8,11 @@ the word `cp`, which this repository serves. Its rules have ids of their own, `D
 the two paths starts with a colon. In the deployment a path that ends with a slash is the directory to copy
 into, and any other path is the new name.
 
-**D-CP-2 `cp` is what a person does by hand (D-CMD-4, D-CHARLY-2): they copy a file or a directory of
-theirs into the deployment they named, or out of it to where they are, and nothing else changes.** D-CMD-4's
-exception names copying a file of that person into a node: the driver of the deployment serves that copy
-there, and core carries the other side, so no plan of the node runs and its state stays as it was. `into`
-names a directory that is there, in which the archive is unpacked; `from` names a file or a directory, the
-one top entry of the archive; what is not there is `not_found`. A driver that does not serve copying is named
-and nothing is copied; a driver that reaches the files only while the node runs, or only through a program it
-does not have, answers `unavailable` and names what is missing.
+**D-CP-2 `cp` is the person's own hand on the node they named (D-CMD-4's exception, D-CHARLY-2):** its
+entry asks core for a step with `attach` in that node, which carries the file or directory the person sends
+there, or brings one out to the person — the rule's own example of copying a file of that person into a node,
+and a file that stays the person's own. Nothing else changes: no action of the node's plan runs and its state
+stays as it was. The files go over one tar archive with one top entry. A path in the deployment that ends
+with a slash must name a directory that is there, or the answer is `not_found`. A node whose word does not
+serve copying, or reaches the files only while it runs or only through a program it does not have, answers
+`unavailable` and names what is missing.
